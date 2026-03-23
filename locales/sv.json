@@ -1,0 +1,249 @@
+{
+  "general": {
+    "language": "Språk",
+    "currency": "Valuta",
+    "password_page": {
+      "opening_soon": "Öppnar snart",
+      "enter_password": "Ange lösenord för att komma in",
+      "submit": "Logga in",
+      "wrong_password": "Fel lösenord. Försök igen."
+    },
+    "meta": {
+      "tags": "Taggad \"{{ tags }}\"",
+      "page": "Sida {{ page }}"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Hoppa till innehåll",
+    "close": "Stäng",
+    "toggle_menu": "Meny",
+    "refresh_page": "Den här artikeln är inte tillgänglig för tillfället.",
+    "link_messages": {
+      "new_window": "Öppnas i ett nytt fönster."
+    },
+    "navigation_menu": "Navigeringsmeny"
+  },
+  "layout": {
+    "navigation": {
+      "search": "Sök",
+      "account": "Konto",
+      "cart": "Kundvagn",
+      "menu": "Meny",
+      "close": "Stäng"
+    },
+    "footer": {
+      "country_region_label": "Land/region"
+    },
+    "cart": {
+      "title": "Din kundvagn"
+    },
+    "search": {
+      "placeholder": "Sök solglasögon..."
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Fri frakt på beställningar över 750 kr"
+    },
+    "cart": {
+      "title": "Din kundvagn",
+      "empty": "Din kundvagn är tom",
+      "cart_error": "Ett fel uppstod när din kundvagn uppdaterades.",
+      "cart_quantity_error_html": "Du kan bara lägga till maximalt {{ quantity }} artiklar.",
+      "estimated_total": "Uppskattad totalsumma",
+      "subtotal": "Delsumma",
+      "note": "Orderanteckning (valfritt)",
+      "note_placeholder": "Lägg till en anteckning till din beställning...",
+      "checkout": "Gå till kassan",
+      "continue_shopping": "Fortsätt handla",
+      "update": "Uppdatera kundvagn",
+      "shipping_at_checkout": "Frakt och skatter beräknas i kassan.",
+      "remove": "Ta bort"
+    },
+    "featured_collection": {
+      "title": "Nyheter",
+      "view_all": "Se alla"
+    },
+    "newsletter": {
+      "heading": "Gå med i Inner Circle",
+      "subheading": "Få tidig åtkomst till nya drops, exklusiva erbjudanden och stilinspiration.",
+      "button_label": "Prenumerera",
+      "success": "Du är med! Kolla din inkorg."
+    },
+    "hero_banner": {
+      "heading": "Se världen genom rosenröda glasögon",
+      "subheading": "Ny kollektion",
+      "button_label": "Shoppa kollektionen"
+    },
+    "collection_list": {
+      "title": "Kollektioner",
+      "view_all": "Se alla"
+    }
+  },
+  "products": {
+    "product": {
+      "title": "Produkt",
+      "add_to_cart": "Lägg i kundvagn",
+      "sold_out": "Slutsåld",
+      "unavailable": "Inte tillgänglig",
+      "on_sale": "Rea",
+      "from_price_html": "Från <span>{{ price }}</span>",
+      "unit_price_label": "Enhetspris",
+      "unit_price_separator": "per",
+      "quantity_label": "Antal",
+      "choose_options": "Välj alternativ",
+      "view_full_details": "Se alla detaljer",
+      "compare": "Jämför",
+      "description": "Beskrivning",
+      "share": "Dela",
+      "share_label": "Dela denna produkt",
+      "media": {
+        "open_featured_media": "Öppna utvald media i gallerivisning",
+        "open_media": "Öppna media {{ index }} i gallerivisning",
+        "load_image": "Ladda bild {{ index }} i gallerivisning",
+        "play_model": "Spela 3D-modell {{ title }}",
+        "play_video": "Spela video {{ title }}",
+        "go_to_next_image": "Nästa bild",
+        "go_to_previous_image": "Föregående bild"
+      }
+    },
+    "general": {
+      "vendor": "Varumärke",
+      "collection_label": "Kollektion:",
+      "type_label": "Typ:",
+      "tag": "Taggad \"{{ tag }}\""
+    },
+    "paginate": {
+      "previous": "Föregående sida",
+      "next": "Nästa sida",
+      "current_page": "Sida {{ current }} av {{ total }}"
+    },
+    "facets": {
+      "filter_by_label": "Filtrera efter",
+      "sort_by_label": "Sortera efter",
+      "clear": "Rensa alla",
+      "active_count": "{{ count }} valda",
+      "filter_count": "{{ count }} filter",
+      "from_price_range": "Från",
+      "to_price_range": "Till",
+      "clear_filter": "Ta bort filter {{ title }}",
+      "sort_by": {
+        "manual": "Utvald",
+        "best_selling": "Bästsäljande",
+        "title_ascending": "A–Ö",
+        "title_descending": "Ö–A",
+        "price_ascending": "Pris: Lågt till högt",
+        "price_descending": "Pris: Högt till lågt",
+        "created_ascending": "Datum: Äldst",
+        "created_descending": "Datum: Nyast"
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "back_to_blog": "Tillbaka till {{ title }}",
+      "read_more": "Läs mer om {{ title }}",
+      "comments": {
+        "title": "Kommentarer",
+        "comment_placeholder": "Lämna en kommentar",
+        "name": "Namn",
+        "email": "E-postadress",
+        "message": "Meddelande",
+        "post": "Skicka kommentar",
+        "moderated": "Observera att kommentarer måste godkännas innan de publiceras.",
+        "success": "Din kommentar skickades in."
+      }
+    },
+    "general": {
+      "back_to_blog": "Tillbaka till {{ title }}"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Din kundvagn",
+      "subtotal": "Delsumma",
+      "savings": "Du sparar",
+      "empty": "Din kundvagn är för närvarande tom.",
+      "continue_browsing_html": "Fortsätt bläddra <a href=\"{{ link }}\">här</a>.",
+      "note": "Orderanteckning",
+      "checkout": "Gå till kassan",
+      "update": "Uppdatera kundvagn"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mitt konto",
+      "orders": "Mina beställningar",
+      "details": "Kontodetaljer",
+      "return": "Tillbaka till kontodetaljer",
+      "addresses": "Mina adresser",
+      "log_out": "Logga ut"
+    },
+    "login": {
+      "title": "Logga in",
+      "forgot_password": "Glömt lösenordet?",
+      "sign_in": "Logga in",
+      "guest_title": "Fortsätt som gäst",
+      "email": "E-post",
+      "password": "Lösenord",
+      "submit": "Logga in",
+      "no_account": "Ny kund?",
+      "create_account": "Skapa ett konto"
+    },
+    "register": {
+      "title": "Skapa konto",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
+      "email": "E-post",
+      "password": "Lösenord",
+      "submit": "Skapa",
+      "have_account": "Har du redan ett konto?",
+      "login": "Logga in"
+    },
+    "addresses": {
+      "title": "Dina adresser",
+      "default": "Standard",
+      "add_new": "Lägg till ny adress",
+      "edit_address": "Redigera adress",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
+      "company": "Företag",
+      "address1": "Adress 1",
+      "address2": "Adress 2",
+      "city": "Stad",
+      "country": "Land",
+      "province": "Provins",
+      "zip": "Postnummer",
+      "phone": "Telefon",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "delete": "Ta bort adress",
+      "set_default": "Ange som standard"
+    },
+    "orders": {
+      "title": "Orderhistorik",
+      "order_number": "Beställning",
+      "date": "Datum",
+      "payment_status": "Betalningsstatus",
+      "fulfillment_status": "Leveransstatus",
+      "total": "Totalt",
+      "none": "Du har inte lagt några beställningar ännu."
+    },
+    "recover_password": {
+      "title": "Återställ ditt lösenord",
+      "subtext": "Vi skickar ett e-postmeddelande till dig för att återställa ditt lösenord.",
+      "submit": "Skicka",
+      "cancel": "Avbryt",
+      "success": "Vi har skickat ett e-postmeddelande med en länk för att uppdatera ditt lösenord."
+    }
+  },
+  "newsletter": {
+    "success": "Du är med! Kolla din inkorg.",
+    "button_label": "Prenumerera"
+  },
+  "pagination": {
+    "previous": "Föregående",
+    "next": "Nästa",
+    "current_page": "Sida {{ current }} av {{ total }}"
+  }
+}

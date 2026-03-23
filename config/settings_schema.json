@@ -1,0 +1,350 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "sunify",
+    "theme_version": "1.0.0",
+    "theme_author": "Sunify",
+    "theme_documentation_url": "https://sunify.co",
+    "theme_support_url": "https://sunify.co/pages/contact"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32 x 32px. Transparent .png recommended."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Background colors"
+      },
+      {
+        "type": "color",
+        "id": "colors_background_1",
+        "label": "Background 1",
+        "default": "#faf9f7"
+      },
+      {
+        "type": "color",
+        "id": "colors_background_2",
+        "label": "Background 2",
+        "default": "#fdf4f0"
+      },
+      {
+        "type": "header",
+        "content": "Text colors"
+      },
+      {
+        "type": "color",
+        "id": "colors_text",
+        "label": "Body text",
+        "default": "#2c2420"
+      },
+      {
+        "type": "color",
+        "id": "colors_text_secondary",
+        "label": "Secondary text",
+        "default": "#7a6a62"
+      },
+      {
+        "type": "header",
+        "content": "Button colors"
+      },
+      {
+        "type": "color",
+        "id": "colors_solid_button_labels",
+        "label": "Solid button label",
+        "default": "#faf9f7"
+      },
+      {
+        "type": "color",
+        "id": "colors_accent_1",
+        "label": "Accent 1 (Gold)",
+        "default": "#c9a96e"
+      },
+      {
+        "type": "color",
+        "id": "colors_accent_2",
+        "label": "Accent 2 (Rose)",
+        "default": "#c07860"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Heading font"
+      },
+      {
+        "type": "select",
+        "id": "type_heading_style",
+        "options": [
+          { "value": "normal", "label": "Normal" },
+          { "value": "italic", "label": "Italic" }
+        ],
+        "default": "normal",
+        "label": "Heading style"
+      },
+      {
+        "type": "range",
+        "id": "type_heading_scale",
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "label": "Heading scale",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Body font"
+      },
+      {
+        "type": "select",
+        "id": "type_body_style",
+        "options": [
+          { "value": "normal", "label": "Normal" },
+          { "value": "italic", "label": "Italic" }
+        ],
+        "default": "normal",
+        "label": "Body font style"
+      },
+      {
+        "type": "range",
+        "id": "type_body_scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Body scale",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Spacing",
+    "settings": [
+      {
+        "type": "range",
+        "id": "spacing_sections",
+        "min": 20,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Space between sections (desktop)",
+        "default": 80
+      },
+      {
+        "type": "range",
+        "id": "spacing_sections_mobile",
+        "min": 20,
+        "max": 60,
+        "step": 4,
+        "unit": "px",
+        "label": "Space between sections (mobile)",
+        "default": 48
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "label": "Page width",
+        "default": 1320
+      },
+      {
+        "type": "range",
+        "id": "spacing_grid_horizontal",
+        "min": 8,
+        "max": 40,
+        "step": 4,
+        "unit": "px",
+        "label": "Product grid horizontal spacing",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "spacing_grid_vertical",
+        "min": 8,
+        "max": 60,
+        "step": 4,
+        "unit": "px",
+        "label": "Product grid vertical spacing",
+        "default": 32
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "animations_reveal_on_scroll",
+        "label": "Reveal elements on scroll",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_hover_elements",
+        "label": "Enable hover animations",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page",   "label": "Page" },
+          { "value": "popup",  "label": "Popup" }
+        ],
+        "default": "page",
+        "label": "Cart type"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Enable cart note",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_style",
+        "options": [
+          { "value": "standard",  "label": "Standard" },
+          { "value": "card",      "label": "Card (boxed)" }
+        ],
+        "default": "standard",
+        "label": "Card style"
+      },
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "options": [
+          { "value": "adapt",    "label": "Adapt to image" },
+          { "value": "portrait", "label": "Portrait (2:3)" },
+          { "value": "square",   "label": "Square (1:1)" }
+        ],
+        "default": "adapt",
+        "label": "Image ratio"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Enable quick add",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Media",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_video_autoplay",
+        "label": "Enable video autoplay",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_video_looping",
+        "label": "Enable video looping",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32x32px"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok_link",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest_link",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_twitter_link",
+        "label": "Twitter / X"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube_link",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "SEO",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "seo_product_rating",
+        "label": "Use schema.org for product ratings",
+        "default": true
+      }
+    ]
+  }
+]

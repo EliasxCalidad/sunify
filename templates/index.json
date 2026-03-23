@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "image": "",
+        "heading": "See the World Through Rose",
+        "subheading": "Premium sunglasses crafted for the modern woman",
+        "button_label": "Shop the Collection",
+        "button_link": "/collections/all",
+        "overlay_opacity": 30,
+        "text_alignment": "center",
+        "section_height": "full"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New Arrivals",
+        "collection": "",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_style": "link"
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "heading": "Designed for Her",
+        "heading_size": "h2",
+        "text": "Every pair of Sunify sunglasses is carefully curated to complement the modern woman's lifestyle — from beach mornings to city evenings. UV400 protection meets effortless style.",
+        "button_label": "Our Story",
+        "button_link": "/pages/about",
+        "color_scheme": "background-1"
+      }
+    },
+    "featured-collection-2": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Best Sellers",
+        "collection": "",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_style": "link"
+      }
+    },
+    "rich-text": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Sunify Promise",
+        "text": "UV400 Protection &bull; Premium Lenses &bull; Free Returns &bull; 1-Year Warranty",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "background-2",
+        "full_width": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Inner Circle",
+        "subheading": "Get early access to new drops, exclusive offers, and style inspiration.",
+        "color_scheme": "background-1"
+      }
+    }
+  },
+  "order": [
+    "hero-banner",
+    "featured-collection",
+    "image-with-text",
+    "featured-collection-2",
+    "rich-text",
+    "newsletter"
+  ]
+}

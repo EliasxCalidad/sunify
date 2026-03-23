@@ -1,0 +1,163 @@
+{%- liquid
+  assign products_to_show = section.settings.products_to_show
+  assign collection = collections[section.settings.collection]
+-%}
+
+<section class="featured-collection section-spacing" id="section-{{ section.id }}">
+  <div class="container">
+
+    {%- if section.settings.title != blank or section.settings.description != blank -%}
+      <div class="section-header text-center">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="section-description">{{ section.settings.description }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="product-grid product-grid--{{ section.settings.columns_desktop }}-col">
+      {%- if collection != blank -%}
+        {%- for product in collection.products limit: products_to_show -%}
+          {% render 'product-card',
+            product: product,
+            show_secondary_image: section.settings.show_secondary_image,
+            show_vendor: section.settings.show_vendor,
+            show_rating: section.settings.show_rating,
+            lazy_load: forloop.index > 2
+          %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..products_to_show) -%}
+          <div class="product-card product-card--placeholder">
+            <div class="product-card__media">
+              <div class="product-card__image-wrapper">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'product-card__placeholder-svg' }}
+              </div>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Sample Sunglasses</h3>
+              <p class="product-card__price">$129.00</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_view_all and collection != blank and collection.products_count > products_to_show -%}
+      <div class="section-cta text-center">
+        {%- if section.settings.view_all_style == 'button' -%}
+          <a href="{{ collection.url }}" class="btn btn--secondary">
+            {{ section.settings.view_all_label | default: 'View All' }}
+          </a>
+        {%- else -%}
+          <a href="{{ collection.url }}" class="link-arrow">
+            {{ section.settings.view_all_label | default: 'View all' }}
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M1 5H15M11 1L15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "New Arrivals",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 2,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": true,
+      "label": "Show second image on hover"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "Show vendor"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "Show product rating"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Show 'View all' button"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "default": "View all",
+      "label": "'View all' label"
+    },
+    {
+      "type": "select",
+      "id": "view_all_style",
+      "options": [
+        { "value": "link", "label": "Link with arrow" },
+        { "value": "button", "label": "Button" }
+      ],
+      "default": "link",
+      "label": "'View all' style"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

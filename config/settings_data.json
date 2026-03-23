@@ -1,0 +1,52 @@
+{
+  "current": {
+    "colors_background_1": "#faf9f7",
+    "colors_background_2": "#fdf4f0",
+    "colors_text": "#2c2420",
+    "colors_text_secondary": "#7a6a62",
+    "colors_solid_button_labels": "#faf9f7",
+    "colors_accent_1": "#c9a96e",
+    "colors_accent_2": "#c07860",
+    "type_heading_scale": 100,
+    "type_heading_style": "normal",
+    "type_body_scale": 100,
+    "type_body_style": "normal",
+    "spacing_sections": 80,
+    "spacing_sections_mobile": 48,
+    "page_width": 1320,
+    "spacing_grid_horizontal": 20,
+    "spacing_grid_vertical": 32,
+    "animations_reveal_on_scroll": true,
+    "animations_hover_elements": true,
+    "cart_type": "page",
+    "show_cart_note": true,
+    "card_style": "standard",
+    "card_image_ratio": "adapt",
+    "card_show_secondary_image": true,
+    "card_show_vendor": false,
+    "card_quick_add": true,
+    "enable_video_autoplay": true,
+    "enable_video_looping": true,
+    "social_instagram_link": "",
+    "social_tiktok_link": "",
+    "social_pinterest_link": "",
+    "social_facebook_link": "",
+    "social_twitter_link": "",
+    "social_youtube_link": "",
+    "seo_product_rating": true
+  },
+  "presets": {
+    "default": {
+      "colors_background_1": "#faf9f7",
+      "colors_background_2": "#fdf4f0",
+      "colors_text": "#2c2420",
+      "colors_text_secondary": "#7a6a62",
+      "colors_accent_1": "#c9a96e",
+      "colors_accent_2": "#c07860",
+      "type_heading_scale": 100,
+      "type_body_scale": 100,
+      "spacing_sections": 80,
+      "page_width": 1320
+    }
+  }
+}

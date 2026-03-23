@@ -1,0 +1,182 @@
+{%- liquid
+  assign section_height = section.settings.section_height
+  assign text_align = section.settings.text_alignment
+-%}
+
+<section class="hero-banner hero-banner--{{ section_height }}" id="section-{{ section.id }}">
+  <div class="hero-media">
+    {%- if section.settings.image != blank -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 1800 }}"
+        srcset="
+          {{ section.settings.image | image_url: width: 600 }} 600w,
+          {{ section.settings.image | image_url: width: 900 }} 900w,
+          {{ section.settings.image | image_url: width: 1200 }} 1200w,
+          {{ section.settings.image | image_url: width: 1800 }} 1800w
+        "
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | escape }}"
+        class="hero-image"
+        loading="eager"
+        fetchpriority="high"
+        width="{{ section.settings.image.width }}"
+        height="{{ section.settings.image.height }}"
+      >
+    {%- else -%}
+      <div class="hero-placeholder">
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'hero-placeholder-svg' }}
+      </div>
+    {%- endif -%}
+
+    <!-- Overlay -->
+    <div class="hero-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+  </div>
+
+  <div class="hero-content hero-content--{{ text_align }}">
+    <div class="hero-content-inner">
+      {%- if section.settings.subheading != blank -%}
+        <p class="hero-subheading animate-fade-up">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hero-heading animate-fade-up animate-delay-1">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.body_text != blank -%}
+        <p class="hero-body animate-fade-up animate-delay-2">{{ section.settings.body_text }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <div class="hero-cta animate-fade-up animate-delay-3">
+          <a
+            href="{{ section.settings.button_link | default: '#' }}"
+            class="btn btn--primary btn--hero"
+          >
+            {{ section.settings.button_label }}
+          </a>
+          {%- if section.settings.secondary_button_label != blank -%}
+            <a
+              href="{{ section.settings.secondary_button_link | default: '#' }}"
+              class="btn btn--outline-white btn--hero"
+            >
+              {{ section.settings.secondary_button_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_scroll_indicator -%}
+    <div class="hero-scroll-indicator" aria-hidden="true">
+      <span class="scroll-line"></span>
+      <span class="scroll-label">Scroll</span>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "tag": "section",
+  "class": "section-hero-banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "options": [
+        { "value": "small", "label": "Small (50vh)" },
+        { "value": "medium", "label": "Medium (70vh)" },
+        { "value": "large", "label": "Large (85vh)" },
+        { "value": "full", "label": "Full screen (100vh)" }
+      ],
+      "default": "full",
+      "label": "Section height"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 30,
+      "unit": "%",
+      "label": "Image overlay opacity"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center",
+      "label": "Text alignment"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "default": "New Collection",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "See the World Through Rose",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body_text",
+      "default": "Premium sunglasses crafted for the modern woman",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Shop the Collection",
+      "label": "Primary button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_indicator",
+      "default": true,
+      "label": "Show scroll indicator"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner"
+    }
+  ]
+}
+{% endschema %}

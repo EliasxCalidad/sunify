@@ -1,0 +1,249 @@
+{
+  "general": {
+    "language": "Language",
+    "currency": "Currency",
+    "password_page": {
+      "opening_soon": "Opening soon",
+      "enter_password": "Enter store using password",
+      "submit": "Enter",
+      "wrong_password": "Wrong password. Please try again."
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close",
+    "toggle_menu": "Menu",
+    "refresh_page": "This item is currently unavailable.",
+    "link_messages": {
+      "new_window": "Opens in a new window."
+    },
+    "navigation_menu": "Navigation menu"
+  },
+  "layout": {
+    "navigation": {
+      "search": "Search",
+      "account": "Account",
+      "cart": "Cart",
+      "menu": "Menu",
+      "close": "Close"
+    },
+    "footer": {
+      "country_region_label": "Country/region"
+    },
+    "cart": {
+      "title": "Your cart"
+    },
+    "search": {
+      "placeholder": "Search sunglasses..."
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Free shipping on orders over $75"
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "cart_error": "An error occurred while updating your cart.",
+      "cart_quantity_error_html": "You can only add a maximum of {{ quantity }} items.",
+      "estimated_total": "Estimated total",
+      "subtotal": "Subtotal",
+      "note": "Order note (optional)",
+      "note_placeholder": "Add a note to your order...",
+      "checkout": "Check out",
+      "continue_shopping": "Continue shopping",
+      "update": "Update cart",
+      "shipping_at_checkout": "Shipping and taxes calculated at checkout.",
+      "remove": "Remove"
+    },
+    "featured_collection": {
+      "title": "New Arrivals",
+      "view_all": "View all"
+    },
+    "newsletter": {
+      "heading": "Join the Inner Circle",
+      "subheading": "Get early access to new drops, exclusive offers, and style inspiration.",
+      "button_label": "Subscribe",
+      "success": "You're on the list! Watch your inbox."
+    },
+    "hero_banner": {
+      "heading": "See the World Through Rose",
+      "subheading": "New Collection",
+      "button_label": "Shop the Collection"
+    },
+    "collection_list": {
+      "title": "Collections",
+      "view_all": "View all"
+    }
+  },
+  "products": {
+    "product": {
+      "title": "Product",
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "from_price_html": "From <span>{{ price }}</span>",
+      "unit_price_label": "Unit price",
+      "unit_price_separator": "per",
+      "quantity_label": "Quantity",
+      "choose_options": "Choose options",
+      "view_full_details": "View full details",
+      "compare": "Compare",
+      "description": "Description",
+      "share": "Share",
+      "share_label": "Share this product",
+      "media": {
+        "open_featured_media": "Open featured media in gallery view",
+        "open_media": "Open media {{ index }} in gallery view",
+        "load_image": "Load image {{ index }} in gallery view",
+        "play_model": "Play 3D model {{ title }}",
+        "play_video": "Play video {{ title }}",
+        "go_to_next_image": "Next image",
+        "go_to_previous_image": "Previous image"
+      }
+    },
+    "general": {
+      "vendor": "Vendor",
+      "collection_label": "Collection:",
+      "type_label": "Type:",
+      "tag": "Tagged \"{{ tag }}\""
+    },
+    "paginate": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "current_page": "Page {{ current }} of {{ total }}"
+    },
+    "facets": {
+      "filter_by_label": "Filter by",
+      "sort_by_label": "Sort by",
+      "clear": "Clear all",
+      "active_count": "{{ count }} selected",
+      "filter_count": "{{ count }} filters",
+      "from_price_range": "From",
+      "to_price_range": "To",
+      "clear_filter": "Remove filter {{ title }}",
+      "sort_by": {
+        "manual": "Featured",
+        "best_selling": "Best Selling",
+        "title_ascending": "A–Z",
+        "title_descending": "Z–A",
+        "price_ascending": "Price: Low to High",
+        "price_descending": "Price: High to Low",
+        "created_ascending": "Date: Old to New",
+        "created_descending": "Date: New to Old"
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "back_to_blog": "Back to {{ title }}",
+      "read_more": "Read more about {{ title }}",
+      "comments": {
+        "title": "Comments",
+        "comment_placeholder": "Leave a comment",
+        "name": "Name",
+        "email": "Email address",
+        "message": "Message",
+        "post": "Post comment",
+        "moderated": "Please note, comments need to be approved before they are published.",
+        "success": "Your comment was submitted successfully."
+      }
+    },
+    "general": {
+      "back_to_blog": "Back to {{ title }}"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "subtotal": "Subtotal",
+      "savings": "You're saving",
+      "empty": "Your cart is currently empty.",
+      "continue_browsing_html": "Continue browsing <a href=\"{{ link }}\">here</a>.",
+      "note": "Order note",
+      "checkout": "Check out",
+      "update": "Update cart"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "My Account",
+      "orders": "My Orders",
+      "details": "Account Details",
+      "return": "Return to account details",
+      "addresses": "My Addresses",
+      "log_out": "Log out"
+    },
+    "login": {
+      "title": "Login",
+      "forgot_password": "Forgot your password?",
+      "sign_in": "Sign in",
+      "guest_title": "Continue as Guest",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "no_account": "New customer?",
+      "create_account": "Create an account"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create",
+      "have_account": "Already have an account?",
+      "login": "Log in"
+    },
+    "addresses": {
+      "title": "Your addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country",
+      "province": "Province",
+      "zip": "Postcode",
+      "phone": "Phone",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete address",
+      "set_default": "Set as default"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password.",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "success": "We've sent you an email with a link to update your password."
+    }
+  },
+  "newsletter": {
+    "success": "You're on the list! Watch your inbox.",
+    "button_label": "Subscribe"
+  },
+  "pagination": {
+    "previous": "Prev",
+    "next": "Next",
+    "current_page": "Page {{ current }} of {{ total }}"
+  }
+}

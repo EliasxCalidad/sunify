@@ -1,0 +1,223 @@
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <!-- Brand column -->
+      <div class="footer-col footer-brand">
+        <a href="{{ routes.root_url }}" class="footer-logo-link" aria-label="{{ shop.name }}">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 160 }}"
+              alt="{{ shop.name }}"
+              class="footer-logo"
+              width="160"
+              height="auto"
+              loading="lazy"
+            >
+          {%- else -%}
+            <span class="footer-logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="footer-tagline">{{ section.settings.tagline }}</p>
+        {%- endif -%}
+        <div class="footer-social">
+          {%- if section.settings.instagram_url != blank -%}
+            <a href="{{ section.settings.instagram_url }}" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.tiktok_url != blank -%}
+            <a href="{{ section.settings.tiktok_url }}" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.78 1.52V6.78a4.85 4.85 0 01-1.01-.09z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.pinterest_url != blank -%}
+            <a href="{{ section.settings.pinterest_url }}" class="social-link" target="_blank" rel="noopener" aria-label="Pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.26-5.32 1.26-5.32s-.32-.64-.32-1.59c0-1.49.87-2.61 1.94-2.61.92 0 1.36.69 1.36 1.51 0 .92-.59 2.3-.89 3.58-.25 1.07.53 1.94 1.58 1.94 1.9 0 3.36-2 3.36-4.89 0-2.56-1.84-4.35-4.46-4.35-3.04 0-4.82 2.28-4.82 4.63 0 .92.35 1.9.79 2.43.09.11.1.2.07.31-.08.33-.26 1.07-.3 1.22-.05.19-.17.23-.39.14-1.47-.68-2.39-2.84-2.39-4.57 0-3.72 2.7-7.13 7.79-7.13 4.09 0 7.27 2.91 7.27 6.8 0 4.06-2.56 7.31-6.1 7.31-1.19 0-2.31-.62-2.69-1.35l-.73 2.73c-.26.99-.97 2.24-1.45 2.99.09.03.19.05.29.07A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Navigation columns -->
+      {%- for i in (1..3) -%}
+        {%- assign menu_key = 'menu_' | append: i -%}
+        {%- assign title_key = 'menu_title_' | append: i -%}
+        {%- if section.settings[menu_key] != blank -%}
+          <div class="footer-col footer-nav-col">
+            {%- if section.settings[title_key] != blank -%}
+              <h3 class="footer-col-title">{{ section.settings[title_key] }}</h3>
+            {%- endif -%}
+            <ul class="footer-nav-list" role="list">
+              {%- for link in section.settings[menu_key].links -%}
+                <li><a href="{{ link.url }}" class="footer-nav-link">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <!-- Newsletter mini -->
+      <div class="footer-col footer-newsletter-col">
+        <h3 class="footer-col-title">{{ section.settings.newsletter_title }}</h3>
+        <p class="footer-newsletter-text">{{ section.settings.newsletter_text }}</p>
+        {% form 'customer', class: 'footer-newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="footer-newsletter-input-group">
+            <input
+              type="email"
+              name="contact[email]"
+              placeholder="Your email address"
+              class="footer-newsletter-input"
+              required
+              aria-label="Email address"
+            >
+            <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        {% endform %}
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p class="footer-copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      </p>
+      <div class="footer-payment-icons">
+        {{ shop.enabled_payment_types | payment_type_svg_tag: class: 'payment-icon' }}
+      </div>
+      <ul class="footer-legal-links" role="list">
+        {%- if section.settings.policy_menu != blank -%}
+          {%- for link in section.settings.policy_menu.links -%}
+            <li><a href="{{ link.url }}" class="footer-legal-link">{{ link.title }}</a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "default": "Premium sunglasses for the modern woman.",
+      "label": "Brand tagline"
+    },
+    {
+      "type": "header",
+      "content": "Social links"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "header",
+      "content": "Navigation column 1"
+    },
+    {
+      "type": "text",
+      "id": "menu_title_1",
+      "default": "Shop",
+      "label": "Column 1 title"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "default": "main-menu",
+      "label": "Column 1 menu"
+    },
+    {
+      "type": "header",
+      "content": "Navigation column 2"
+    },
+    {
+      "type": "text",
+      "id": "menu_title_2",
+      "default": "Help",
+      "label": "Column 2 title"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Column 2 menu"
+    },
+    {
+      "type": "header",
+      "content": "Navigation column 3"
+    },
+    {
+      "type": "text",
+      "id": "menu_title_3",
+      "default": "Company",
+      "label": "Column 3 title"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "Column 3 menu"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "default": "Stay in the loop",
+      "label": "Newsletter title"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "default": "New drops, exclusive offers & style inspiration.",
+      "label": "Newsletter text"
+    },
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "Policy links menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

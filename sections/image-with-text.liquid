@@ -1,0 +1,224 @@
+{%- liquid
+  assign layout = section.settings.layout
+  assign media_width = section.settings.desktop_image_width
+-%}
+
+<section
+  class="image-with-text section-spacing color-{{ section.settings.color_scheme }}"
+  id="section-{{ section.id }}"
+>
+  <div class="container">
+    <div class="image-with-text__grid image-with-text__grid--{{ layout }} image-with-text__grid--media-{{ media_width }}">
+
+      <!-- Media -->
+      <div class="image-with-text__media-col">
+        <div class="image-with-text__media image-with-text__media--{{ section.settings.height }}">
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 900 }}"
+              srcset="
+                {{ section.settings.image | image_url: width: 600 }} 600w,
+                {{ section.settings.image | image_url: width: 900 }} 900w,
+                {{ section.settings.image | image_url: width: 1200 }} 1200w
+              "
+              sizes="(min-width: 990px) {% if media_width == 'small' %}33vw{% elsif media_width == 'large' %}60vw{% else %}50vw{% endif %}, 100vw"
+              alt="{{ section.settings.image.alt | escape }}"
+              class="image-with-text__image"
+              loading="lazy"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+            >
+          {%- else -%}
+            <div class="image-with-text__image-placeholder">
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.image_label != blank -%}
+            <div class="image-with-text__image-badge">
+              {{ section.settings.image_label }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="image-with-text__text-col">
+        <div class="image-with-text__content image-with-text__content--{{ section.settings.content_alignment }}">
+
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="image-with-text__heading {{ section.settings.heading_size }}">
+              {{ section.settings.heading }}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.text != blank -%}
+            <div class="image-with-text__text rte">
+              {{ section.settings.text }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: '#' }}"
+              class="btn {{ section.settings.button_style }}"
+            >
+              {{ section.settings.button_label }}
+            </a>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "section",
+  "class": "section-image-with-text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        { "value": "background-1", "label": "Background 1" },
+        { "value": "background-2", "label": "Background 2 (Rose tint)" },
+        { "value": "inverse", "label": "Dark" }
+      ],
+      "default": "background-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        { "value": "image_first", "label": "Image first" },
+        { "value": "text_first", "label": "Text first" }
+      ],
+      "default": "image_first",
+      "label": "Image placement"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_width",
+      "options": [
+        { "value": "small", "label": "Small (1/3)" },
+        { "value": "medium", "label": "Medium (1/2)" },
+        { "value": "large", "label": "Large (3/5)" }
+      ],
+      "default": "medium",
+      "label": "Desktop image width"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "small", "label": "Small" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "adapt",
+      "label": "Image height"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left",
+      "label": "Content alignment"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_label",
+      "label": "Image badge / label"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Designed for Her",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2",
+      "label": "Heading size"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Every pair of Sunify sunglasses is carefully curated to complement the modern woman's lifestyle — from beach mornings to city evenings. UV400 protection meets effortless style.</p>",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Our Story",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        { "value": "btn--primary", "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--outline", "label": "Outline" },
+        { "value": "btn--text", "label": "Text link" }
+      ],
+      "default": "btn--text",
+      "label": "Button style"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,143 @@
+<section
+  class="newsletter-section section-spacing color-{{ section.settings.color_scheme }}"
+  id="section-{{ section.id }}"
+>
+  <div class="container">
+    <div class="newsletter-inner text-center">
+
+      {%- if section.settings.image != blank -%}
+        <div class="newsletter-image">
+          <img
+            src="{{ section.settings.image | image_url: width: 120 }}"
+            alt=""
+            width="120"
+            height="120"
+            loading="lazy"
+            aria-hidden="true"
+          >
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="newsletter-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="newsletter-subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      {% form 'customer', class: 'newsletter-form', id: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+
+        {%- if form.posted_successfully? -%}
+          <div class="newsletter-success" role="status">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <p>{{ 'newsletter.success' | t | default: "You're on the list! Watch your inbox." }}</p>
+          </div>
+        {%- elsif form.errors -%}
+          <div class="newsletter-error" role="alert">
+            <p>{{ form.errors | default_errors }}</p>
+          </div>
+        {%- endif -%}
+
+        <div class="newsletter-form-row">
+          <input
+            type="email"
+            name="contact[email]"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="{{ section.settings.placeholder | default: 'Enter your email' }}"
+            required
+            autocorrect="off"
+            autocapitalize="off"
+            aria-label="Email address"
+            aria-required="true"
+            {%- if form.posted_successfully? %} value="{{ customer.email }}"{% endif %}
+          >
+          <button type="submit" class="btn btn--primary newsletter-btn">
+            {{ section.settings.button_label | default: 'Subscribe' }}
+          </button>
+        </div>
+
+        <p class="newsletter-privacy">
+          {{ section.settings.privacy_text | default: 'No spam, ever. Unsubscribe at any time.' }}
+        </p>
+
+      {% endform %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        { "value": "background-1", "label": "Background 1 (White)" },
+        { "value": "background-2", "label": "Background 2 (Rose tint)" },
+        { "value": "inverse", "label": "Dark" }
+      ],
+      "default": "background-2",
+      "label": "Color scheme"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Decorative image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Join the Inner Circle",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "default": "Get early access to new drops, exclusive offers, and style inspiration.",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "default": "Enter your email address",
+      "label": "Input placeholder"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Subscribe",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "default": "No spam, ever. Unsubscribe at any time.",
+      "label": "Privacy note"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}
